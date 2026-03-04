@@ -1,0 +1,545 @@
+/* =====================================================
+   style.css  –  CSS Grid & Flexbox Layout (Modul 4)
+   ===================================================== */
+
+/* ── 1. CSS Custom Properties (Design Tokens) ────── */
+:root {
+  --clr-primary:   #4f46e5;
+  --clr-secondary: #0891b2;
+  --clr-accent:    #f59e0b;
+  --clr-dark:      #0f172a;
+  --clr-mid:       #1e293b;
+  --clr-light:     #f8fafc;
+  --clr-muted:     #64748b;
+  --clr-border:    #e2e8f0;
+  --clr-white:     #ffffff;
+
+  --radius:        0.5rem;
+  --shadow-sm:     0 1px 3px rgba(0,0,0,.1);
+  --shadow-md:     0 4px 12px rgba(0,0,0,.12);
+
+  --font-sans:     'Segoe UI', system-ui, sans-serif;
+  --transition:    0.2s ease;
+}
+
+/* ── 2. Reset & Base ─────────────────────────────── */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html { font-size: 16px; scroll-behavior: smooth; }
+
+body {
+  font-family: var(--font-sans);
+  background: var(--clr-light);
+  color: var(--clr-dark);
+  line-height: 1.6;
+}
+
+a { color: var(--clr-primary); text-decoration: none; transition: color var(--transition); }
+a:hover { color: var(--clr-secondary); }
+
+ul { list-style: none; }
+
+img { display: block; max-width: 100%; }
+
+/* ── 3. CSS GRID – Page Layout Container ─────────── */
+/*
+   Grid name  :  page-grid
+   Areas      :  header  / body + sidebar  / footer
+   Columns    :  1fr (main) + 280px (sidebar)
+*/
+.page-grid {
+  display: grid;
+  grid-template-columns: 1fr 280px;
+  grid-template-rows: auto 1fr auto;
+  grid-template-areas:
+    "header  header"
+    "body    sidebar"
+    "footer  footer";
+  min-height: 100vh;
+}
+
+/* ── 4. HEADER ───────────────────────────────────── */
+/* Grid placement */
+.header {
+  grid-area: header;
+
+  /* Flexbox: logo left ↔ nav right */
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 1rem;
+
+  background: var(--clr-dark);
+  color: var(--clr-white);
+  padding: 0 2rem;
+  height: 64px;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  box-shadow: var(--shadow-md);
+}
+
+/* Brand / Logo */
+.header__brand {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 1.4rem;
+  font-weight: 700;
+  color: var(--clr-white);
+  letter-spacing: -0.5px;
+}
+
+.logo-icon {
+  color: var(--clr-accent);
+  font-size: 1.1rem;
+}
+
+/* Navigation – Flexbox row */
+.header__nav {
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+}
+
+.header__nav a {
+  color: #cbd5e1;
+  padding: 0.4rem 0.75rem;
+  border-radius: var(--radius);
+  font-size: 0.92rem;
+  font-weight: 500;
+  transition: background var(--transition), color var(--transition);
+}
+
+.header__nav a:hover {
+  background: rgba(255,255,255,.1);
+  color: var(--clr-white);
+}
+
+.header__nav .nav-cta {
+  background: var(--clr-primary);
+  color: var(--clr-white);
+  margin-left: 0.5rem;
+}
+
+.header__nav .nav-cta:hover {
+  background: #4338ca;
+  color: var(--clr-white);
+}
+
+/* ── 5. MAIN BODY ────────────────────────────────── */
+/* Grid placement */
+.body {
+  grid-area: body;
+  padding: 2rem 1.75rem;
+  overflow: hidden;
+}
+
+.body__title {
+  font-size: 1.6rem;
+  font-weight: 700;
+  margin-bottom: 1.5rem;
+  color: var(--clr-dark);
+  border-left: 4px solid var(--clr-primary);
+  padding-left: 0.75rem;
+}
+
+/* Card Row – Flexbox */
+.card-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.25rem;
+  margin-bottom: 2rem;
+}
+
+/* Article Card */
+.card {
+  display: flex;
+  flex-direction: column;
+  flex: 1 1 220px;          /* grow, shrink, base width */
+  background: var(--clr-white);
+  border-radius: var(--radius);
+  overflow: hidden;
+  box-shadow: var(--shadow-sm);
+  transition: transform var(--transition), box-shadow var(--transition);
+}
+
+.card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-md);
+}
+
+.card__thumb {
+  height: 120px;
+  width: 100%;
+  opacity: 0.85;
+}
+
+.card__content {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  padding: 1rem;
+  gap: 0.5rem;
+}
+
+.card__tag {
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--clr-primary);
+  background: #ede9fe;
+  padding: 0.2rem 0.55rem;
+  border-radius: 999px;
+  align-self: flex-start;
+}
+
+.card__heading {
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--clr-dark);
+  line-height: 1.3;
+}
+
+.card__text {
+  font-size: 0.88rem;
+  color: var(--clr-muted);
+  flex: 1;
+}
+
+.card__link {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--clr-primary);
+  align-self: flex-start;
+  margin-top: auto;
+}
+
+/* Featured Section – Flexbox row */
+.featured {
+  display: flex;
+  align-items: stretch;
+  gap: 0;
+  background: var(--clr-white);
+  border-radius: var(--radius);
+  overflow: hidden;
+  box-shadow: var(--shadow-sm);
+  min-height: 200px;
+}
+
+.featured__image {
+  flex: 0 0 220px;
+  opacity: 0.85;
+}
+
+.featured__text {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 0.75rem;
+  padding: 1.5rem 2rem;
+  flex: 1;
+}
+
+.featured__text h2 {
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: var(--clr-dark);
+}
+
+.featured__text p {
+  font-size: 0.92rem;
+  color: var(--clr-muted);
+  max-width: 520px;
+}
+
+/* CTA Button */
+.btn {
+  display: inline-block;
+  background: var(--clr-primary);
+  color: var(--clr-white);
+  padding: 0.5rem 1.2rem;
+  border-radius: var(--radius);
+  font-weight: 600;
+  font-size: 0.9rem;
+  align-self: flex-start;
+  transition: background var(--transition);
+}
+.btn:hover { background: #4338ca; color: var(--clr-white); }
+
+/* ── 6. SIDEBAR ──────────────────────────────────── */
+/* Grid placement */
+.sidebar {
+  grid-area: sidebar;
+  padding: 2rem 1.5rem 2rem 0;
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+/* Widget */
+.widget {
+  background: var(--clr-white);
+  border-radius: var(--radius);
+  padding: 1.25rem;
+  box-shadow: var(--shadow-sm);
+}
+
+.widget--highlight {
+  background: var(--clr-primary);
+  color: var(--clr-white);
+}
+
+.widget__title {
+  font-size: 0.88rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--clr-muted);
+  margin-bottom: 0.85rem;
+  border-bottom: 2px solid var(--clr-border);
+  padding-bottom: 0.5rem;
+}
+
+.widget--highlight .widget__title {
+  color: rgba(255,255,255,.7);
+  border-bottom-color: rgba(255,255,255,.25);
+}
+
+/* Author card – Flexbox */
+.author-card {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.85rem;
+}
+
+.author-card__avatar {
+  flex-shrink: 0;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: var(--clr-primary);
+  color: var(--clr-white);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  font-size: 0.9rem;
+}
+
+.author-card p {
+  font-size: 0.82rem;
+  color: var(--clr-muted);
+  margin-top: 0.2rem;
+}
+
+/* Category List – Flexbox rows */
+.category-list li {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0.4rem 0;
+  border-bottom: 1px solid var(--clr-border);
+  font-size: 0.88rem;
+}
+
+.category-list li:last-child { border-bottom: none; }
+
+.category-list span {
+  background: var(--clr-light);
+  color: var(--clr-muted);
+  font-size: 0.78rem;
+  font-weight: 600;
+  padding: 0.1rem 0.5rem;
+  border-radius: 999px;
+}
+
+/* Newsletter Form – Flexbox column */
+.newsletter-form {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+  margin-top: 0.5rem;
+}
+
+.newsletter-form input {
+  padding: 0.5rem 0.75rem;
+  border: none;
+  border-radius: var(--radius);
+  font-size: 0.88rem;
+  outline: none;
+  width: 100%;
+}
+
+.newsletter-form button {
+  padding: 0.5rem;
+  border: 2px solid var(--clr-white);
+  border-radius: var(--radius);
+  background: transparent;
+  color: var(--clr-white);
+  font-size: 0.88rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background var(--transition), color var(--transition);
+}
+
+.newsletter-form button:hover {
+  background: var(--clr-white);
+  color: var(--clr-primary);
+}
+
+.widget--highlight p { font-size: 0.88rem; opacity: 0.85; }
+
+/* Tag Cloud – Flexbox wrapping */
+.tag-cloud {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+
+.tag {
+  font-size: 0.78rem;
+  font-weight: 600;
+  padding: 0.25rem 0.65rem;
+  border: 1.5px solid var(--clr-border);
+  border-radius: 999px;
+  color: var(--clr-muted);
+  transition: background var(--transition), color var(--transition), border-color var(--transition);
+}
+
+.tag:hover {
+  background: var(--clr-primary);
+  color: var(--clr-white);
+  border-color: var(--clr-primary);
+}
+
+/* ── 7. FOOTER ───────────────────────────────────── */
+/* Grid placement */
+.footer {
+  grid-area: footer;
+
+  /* Flexbox: three equal columns */
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 2rem;
+
+  background: var(--clr-dark);
+  color: #94a3b8;
+  padding: 2.5rem 2rem;
+}
+
+.footer__col {
+  flex: 1 1 200px;
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+}
+
+.footer__brand {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: var(--clr-white);
+  margin-bottom: 0.25rem;
+}
+
+.footer__tagline {
+  font-size: 0.88rem;
+  line-height: 1.5;
+}
+
+.footer__copy {
+  font-size: 0.78rem;
+  color: #64748b;
+  margin-top: 0.5rem;
+}
+
+.footer__heading {
+  font-size: 0.82rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
+  color: var(--clr-white);
+  margin-bottom: 0.5rem;
+}
+
+.footer__links li { padding: 0.2rem 0; }
+
+.footer__links a {
+  font-size: 0.88rem;
+  color: #94a3b8;
+  transition: color var(--transition);
+}
+
+.footer__links a:hover { color: var(--clr-white); }
+
+/* Social Links – Flexbox column */
+.social-links {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+}
+
+.social-links__item {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.88rem;
+  color: #94a3b8;
+  transition: color var(--transition);
+}
+
+.social-links__item:hover { color: var(--clr-white); }
+
+.social-links__item svg {
+  width: 18px;
+  height: 18px;
+  flex-shrink: 0;
+}
+
+/* ── 8. Responsive – Tablet & Mobile ─────────────── */
+@media (max-width: 900px) {
+  /* Stack body and sidebar vertically */
+  .page-grid {
+    grid-template-columns: 1fr;
+    grid-template-areas:
+      "header"
+      "body"
+      "sidebar"
+      "footer";
+  }
+
+  .sidebar {
+    padding: 0 1.5rem 2rem;
+  }
+}
+
+@media (max-width: 600px) {
+  .header {
+    height: auto;
+    padding: 1rem;
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .header__nav {
+    flex-wrap: wrap;
+  }
+
+  .body { padding: 1.25rem 1rem; }
+
+  .featured {
+    flex-direction: column;
+  }
+
+  .featured__image {
+    flex: 0 0 140px;
+    height: 140px;
+  }
+}
